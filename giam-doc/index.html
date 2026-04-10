@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phản hồi Cơ chế Thu nhập 2026 — GĐ Khối/Bộ Phận | 30Shine</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+  :root {
+    --navy: #1B3A6B;
+    --navy-light: #2a4f8a;
+    --navy-dark: #122a50;
+    --bg: #f5f7fb;
+    --white: #ffffff;
+    --gray-50: #f8f9fc;
+    --gray-100: #eef1f6;
+    --gray-200: #dce1ea;
+    --gray-400: #9aa5b8;
+    --gray-600: #5a6578;
+    --gray-800: #2d3340;
+    --red: #e53e3e;
+    --red-light: #fff5f5;
+    --orange: #dd6b20;
+    --orange-light: #fffaf0;
+    --yellow: #d69e2e;
+    --yellow-light: #fffff0;
+    --green: #38a169;
+    --green-light: #f0fff4;
+    --radius: 12px;
+    --shadow: 0 1px 3px rgba(27,58,107,0.08), 0 4px 12px rgba(27,58,107,0.05);
+    --shadow-lg: 0 4px 6px rgba(27,58,107,0.07), 0 10px 24px rgba(27,58,107,0.1);
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--gray-800);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  .header {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 100%);
+    color: white;
+    padding: 28px 20px 24px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(27,58,107,0.3);
+  }
+  .header-logo { font-size: 22px; font-weight: 800; letter-spacing: 2px; margin-bottom: 4px; }
+  .header-logo span { color: #7eb8f7; }
+  .header-sub { font-size: 13px; opacity: 0.8; font-weight: 400; }
+
+  .progress-wrap {
+    background: var(--white);
+    padding: 16px 20px 12px;
+    border-bottom: 1px solid var(--gray-200);
+    position: sticky;
+    top: 82px;
+    z-index: 99;
+  }
+  .progress-labels { display: flex; justify-content: space-between; font-size: 12px; color: var(--gray-400); margin-bottom: 8px; font-weight: 500; }
+  .progress-labels .current { color: var(--navy); font-weight: 600; }
+  .progress-bar { width: 100%; height: 6px; background: var(--gray-200); border-radius: 3px; overflow: hidden; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--navy), var(--navy-light)); border-radius: 3px; transition: width 0.4s ease; }
+  .progress-steps { display: flex; gap: 4px; margin-top: 10px; }
+  .progress-step { flex: 1; height: 4px; border-radius: 2px; background: var(--gray-200); transition: background 0.3s; }
+  .progress-step.done { background: var(--navy); }
+  .progress-step.active { background: var(--navy-light); }
+
+  .container { max-width: 720px; margin: 0 auto; padding: 20px 16px 120px; }
+
+  .section { display: none; animation: fadeIn 0.3s ease; }
+  .section.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+  .section-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 28px 24px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
+  .section-badge {
+    display: inline-block; background: var(--navy); color: white;
+    font-size: 11px; font-weight: 700; padding: 4px 10px;
+    border-radius: 6px; letter-spacing: 1px; margin-bottom: 12px;
+  }
+  .section-title { font-size: 20px; font-weight: 700; color: var(--navy); margin-bottom: 6px; line-height: 1.3; }
+  .section-desc { font-size: 14px; color: var(--gray-600); }
+
+  .intro-banner {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 100%);
+    color: white; border-radius: var(--radius);
+    padding: 28px 24px; margin-bottom: 16px; box-shadow: var(--shadow-lg);
+  }
+  .intro-banner h2 { font-size: 22px; margin-bottom: 12px; font-weight: 700; }
+  .intro-banner p { font-size: 14px; opacity: 0.92; line-height: 1.7; margin-bottom: 10px; }
+  .intro-meta { display: flex; gap: 10px; margin-top: 16px; font-size: 13px; font-weight: 500; flex-wrap: wrap; }
+  .intro-meta span { background: rgba(255,255,255,0.15); padding: 6px 12px; border-radius: 8px; }
+  .intro-note {
+    background: rgba(255,255,255,0.08); border-left: 3px solid #7eb8f7;
+    padding: 12px 14px; border-radius: 8px; margin-top: 14px;
+    font-size: 13px; line-height: 1.6;
+  }
+
+  .guide-box {
+    background: var(--gray-50); border: 1px solid var(--gray-200);
+    border-radius: var(--radius); padding: 18px 20px; margin-bottom: 16px;
+    font-size: 13.5px; line-height: 1.7;
+  }
+  .guide-box h4 { color: var(--navy); font-size: 14px; font-weight: 700; margin-bottom: 8px; }
+  .guide-box ul { padding-left: 20px; margin-top: 6px; }
+  .guide-box li { margin-bottom: 4px; }
+
+  .question {
+    background: var(--white); border-radius: var(--radius);
+    padding: 24px; margin-bottom: 12px; box-shadow: var(--shadow);
+  }
+  .question-label { font-size: 15px; font-weight: 600; color: var(--gray-800); margin-bottom: 16px; line-height: 1.5; }
+  .question-label .q-id { color: var(--navy); font-weight: 700; }
+  .question-sub { font-size: 13px; color: var(--gray-600); font-weight: 400; margin-top: -10px; margin-bottom: 14px; }
+  .required::after { content: ' *'; color: var(--red); }
+
+  .options { display: flex; flex-direction: column; gap: 8px; }
+  .option-item {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 12px 14px; border: 2px solid var(--gray-200);
+    border-radius: 10px; cursor: pointer; transition: all 0.2s;
+    font-size: 14px; line-height: 1.5;
+  }
+  .option-item:hover { border-color: var(--navy-light); background: var(--gray-50); }
+  .option-item.selected { border-color: var(--navy); background: rgba(27,58,107,0.04); }
+  .option-item input { display: none; }
+  .option-dot {
+    width: 20px; height: 20px; min-width: 20px;
+    border: 2px solid var(--gray-400); border-radius: 50%;
+    margin-top: 1px; transition: all 0.2s; position: relative;
+  }
+  .option-item.selected .option-dot { border-color: var(--navy); background: var(--navy); }
+  .option-item.selected .option-dot::after {
+    content: ''; position: absolute; top: 4px; left: 4px;
+    width: 8px; height: 8px; background: white; border-radius: 50%;
+  }
+  .option-check {
+    width: 20px; height: 20px; min-width: 20px;
+    border: 2px solid var(--gray-400); border-radius: 6px;
+    margin-top: 1px; transition: all 0.2s;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .option-item.selected .option-check { border-color: var(--navy); background: var(--navy); }
+  .option-item.selected .option-check::after { content: '\2713'; color: white; font-size: 13px; font-weight: 700; }
+
+  .likert { display: flex; gap: 0; justify-content: space-between; }
+  .likert-item {
+    flex: 1; display: flex; flex-direction: column; align-items: center;
+    gap: 8px; cursor: pointer; padding: 12px 4px;
+    border-radius: 10px; transition: all 0.2s;
+  }
+  .likert-item:hover { background: var(--gray-50); }
+  .likert-item.selected { background: rgba(27,58,107,0.06); }
+  .likert-circle {
+    width: 40px; height: 40px;
+    border: 2px solid var(--gray-200); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 16px; color: var(--gray-400); transition: all 0.2s;
+  }
+  .likert-item.selected .likert-circle { border-color: var(--navy); background: var(--navy); color: white; }
+  .likert-label { font-size: 11px; color: var(--gray-400); text-align: center; line-height: 1.3; white-space: pre-line; }
+  .likert-item.selected .likert-label { color: var(--navy); font-weight: 600; }
+
+  .text-input {
+    width: 100%; padding: 12px 16px;
+    border: 2px solid var(--gray-200); border-radius: 10px;
+    font-size: 14px; font-family: inherit; resize: vertical;
+    transition: border-color 0.2s; line-height: 1.6;
+  }
+  .text-input:focus { outline: none; border-color: var(--navy); }
+  .text-input-sm { padding: 10px 14px; font-size: 14px; }
+
+  /* Member cards for Part II */
+  .member-wrap { margin-top: 8px; }
+  .member-card {
+    background: var(--white); border: 2px solid var(--gray-200);
+    border-radius: var(--radius); padding: 20px; margin-bottom: 12px;
+    transition: border-color 0.2s;
+  }
+  .member-card.has-status-ok { border-left: 5px solid var(--green); }
+  .member-card.has-status-minor { border-left: 5px solid var(--yellow); }
+  .member-card.has-status-major { border-left: 5px solid var(--red); }
+  .member-card.has-status-discuss { border-left: 5px solid var(--navy); }
+
+  .member-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 14px;
+  }
+  .member-number {
+    font-size: 13px; font-weight: 700; color: var(--navy);
+    background: var(--gray-100); padding: 4px 10px; border-radius: 6px;
+  }
+  .member-remove {
+    background: transparent; border: none; color: var(--red);
+    cursor: pointer; font-size: 13px; font-weight: 600; padding: 4px 8px;
+  }
+  .member-remove:hover { text-decoration: underline; }
+
+  .member-row {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;
+  }
+  .member-row-full { display: block; margin-bottom: 10px; }
+  .member-field-label {
+    font-size: 12px; color: var(--gray-600); font-weight: 600;
+    margin-bottom: 5px; display: block;
+  }
+
+  .status-group {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px;
+  }
+  .status-option {
+    border: 2px solid var(--gray-200); border-radius: 8px;
+    padding: 10px 12px; cursor: pointer; transition: all 0.2s;
+    font-size: 13px; font-weight: 600; line-height: 1.4;
+  }
+  .status-option:hover { background: var(--gray-50); }
+  .status-option input { display: none; }
+  .status-option.selected-ok { border-color: var(--green); background: var(--green-light); color: var(--green); }
+  .status-option.selected-minor { border-color: var(--yellow); background: var(--yellow-light); color: var(--orange); }
+  .status-option.selected-major { border-color: var(--red); background: var(--red-light); color: var(--red); }
+  .status-option.selected-discuss { border-color: var(--navy); background: rgba(27,58,107,0.06); color: var(--navy); }
+
+  .detail-panel {
+    display: none; margin-top: 14px; padding-top: 14px;
+    border-top: 1px dashed var(--gray-200);
+  }
+  .detail-panel.show { display: block; animation: fadeIn 0.25s ease; }
+  .detail-panel-title {
+    font-size: 12px; font-weight: 700; color: var(--navy);
+    text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 10px;
+  }
+
+  .adjust-grid { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+  .adjust-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 8px 12px; border: 1px solid var(--gray-200);
+    border-radius: 8px; cursor: pointer; transition: all 0.15s;
+    font-size: 13px;
+  }
+  .adjust-item:hover { background: var(--gray-50); }
+  .adjust-item.selected { border-color: var(--navy); background: rgba(27,58,107,0.04); }
+  .adjust-item input { display: none; }
+  .adjust-check {
+    width: 16px; height: 16px; min-width: 16px;
+    border: 2px solid var(--gray-400); border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .adjust-item.selected .adjust-check { border-color: var(--navy); background: var(--navy); }
+  .adjust-item.selected .adjust-check::after { content: '\2713'; color: white; font-size: 11px; font-weight: 700; }
+
+  .btn-add-member {
+    width: 100%; padding: 14px;
+    background: var(--white); border: 2px dashed var(--navy-light);
+    border-radius: var(--radius); color: var(--navy);
+    font-size: 14px; font-weight: 600; cursor: pointer;
+    transition: all 0.2s; margin-top: 8px; font-family: inherit;
+  }
+  .btn-add-member:hover { background: rgba(27,58,107,0.04); border-color: var(--navy); }
+
+  .nav-bar {
+    position: fixed; bottom: 0; left: 0; right: 0;
+    background: var(--white); padding: 12px 16px;
+    display: flex; gap: 12px; justify-content: center;
+    box-shadow: 0 -2px 12px rgba(0,0,0,0.08); z-index: 100;
+  }
+  .nav-bar .btn {
+    flex: 1; max-width: 300px; padding: 14px 24px;
+    border: none; border-radius: 10px; font-size: 15px;
+    font-weight: 600; font-family: inherit; cursor: pointer; transition: all 0.2s;
+  }
+  .btn-back { background: var(--gray-100); color: var(--gray-600); }
+  .btn-back:hover { background: var(--gray-200); }
+  .btn-next { background: var(--navy); color: white; }
+  .btn-next:hover { background: var(--navy-light); }
+  .btn-next:disabled { opacity: 0.5; cursor: not-allowed; }
+  .btn-submit { background: var(--green); color: white; }
+  .btn-submit:hover { background: #2f8a59; }
+
+  .question.error { border-left: 3px solid var(--red); }
+  .error-msg { color: var(--red); font-size: 13px; margin-top: 8px; display: none; }
+  .question.error .error-msg { display: block; }
+  .member-card.error { border-color: var(--red); }
+
+  .thank-you { text-align: center; padding: 60px 24px; }
+  .thank-you .icon {
+    width: 80px; height: 80px; background: var(--green); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 24px; font-size: 36px; color: white;
+  }
+  .thank-you h2 { font-size: 24px; color: var(--navy); margin-bottom: 12px; }
+  .thank-you p { color: var(--gray-600); font-size: 15px; max-width: 480px; margin: 0 auto; line-height: 1.7; }
+
+  .loading-overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(255,255,255,0.9); z-index: 200;
+    align-items: center; justify-content: center; flex-direction: column; gap: 16px;
+  }
+  .loading-overlay.show { display: flex; }
+  .spinner {
+    width: 40px; height: 40px;
+    border: 4px solid var(--gray-200); border-top-color: var(--navy);
+    border-radius: 50%; animation: spin 0.8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  @media (max-width: 560px) {
+    .section-card, .question { padding: 20px 16px; }
+    .likert-circle { width: 36px; height: 36px; font-size: 14px; }
+    .header { padding: 20px 16px; }
+    .member-row { grid-template-columns: 1fr; }
+    .status-group { grid-template-columns: 1fr; }
+  }
+
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-logo">30<span>SHINE</span></div>
+  <div class="header-sub">Phản hồi Cơ chế Thu nhập 2026 — GĐ Khối/Bộ Phận</div>
+</div>
+
+<div class="progress-wrap">
+  <div class="progress-labels">
+    <span class="current" id="progress-text">Giới thiệu</span>
+    <span id="progress-pct">0%</span>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+  <div class="progress-steps" id="progress-steps"></div>
+</div>
+
+<div class="container" id="form-container">
+
+  <!-- INTRO -->
+  <div class="section active" data-section="intro">
+    <div class="intro-banner">
+      <h2>Xin chào anh/chị,</h2>
+      <p>Công ty đã hoàn thiện <strong>đề xuất Cơ chế Thu nhập 2026</strong> và gửi tới từng nhân sự trong Khối/Bộ Phận mà anh/chị phụ trách. Trước khi chính thức áp dụng, chúng tôi cần nghe góc nhìn của anh/chị — người hiểu rõ nhất công việc, năng lực và động lực của từng thành viên.</p>
+      <p>Form này chạy <strong>song song</strong> với khảo sát gửi trực tiếp nhân sự. Hai nguồn thông tin sẽ được đối chiếu chéo để điều chỉnh cơ chế một cách có hệ thống — <strong>không chỉnh rời rạc theo từng case</strong>.</p>
+      <div class="intro-note">
+        🔒 <strong>Cam kết bảo mật:</strong> Khảo sát của nhân sự KHÔNG chia sẻ với anh/chị để giữ tính khách quan. Ngược lại, phản hồi của anh/chị chỉ có HR + CEO đọc.
+      </div>
+      <div class="intro-meta">
+        <span>⏱ ~20-30 phút</span>
+        <span>📋 3 phần</span>
+        <span>👥 Review toàn team</span>
+      </div>
+    </div>
+
+    <div class="guide-box">
+      <h4>Form gồm 3 phần:</h4>
+      <ul>
+        <li><strong>Phần I</strong> — Đánh giá TỔNG THỂ cơ chế cho Khối/Bộ Phận *(~7 câu, 5 phút)*</li>
+        <li><strong>Phần II</strong> — Review đề xuất cho TỪNG THÀNH VIÊN *(checklist nhanh + chi tiết cho người cần chỉnh, ~15 phút)*</li>
+        <li><strong>Phần III</strong> — Đề xuất ƯU TIÊN điều chỉnh *(~3 câu, 3 phút)*</li>
+      </ul>
+      <p style="margin-top:10px;"><strong>Phạm vi review (Phần II):</strong> Toàn bộ nhân sự trong Khối/Bộ Phận anh/chị quản lý, bao gồm các cấp T-3, T-4, T-5. <em>(T-2 đại diện cho cả stack, bao gồm các T-3 trong Khối.)</em></p>
+    </div>
+  </div>
+
+  <!-- SECTION A — Thông tin người điền -->
+  <div class="section" data-section="A">
+    <div class="section-card">
+      <div class="section-badge">PHẦN A</div>
+      <div class="section-title">Thông tin người điền</div>
+      <div class="section-desc">Để HR phân loại và phân tích theo Khối/Bộ Phận</div>
+    </div>
+
+    <div class="question" data-q="A0" data-required="true">
+      <div class="question-label required"><span class="q-id">A0.</span> Họ và tên:</div>
+      <input type="text" class="text-input" placeholder="Điền họ và tên đầy đủ" data-field="A0">
+      <div class="error-msg">Vui lòng điền họ tên</div>
+    </div>
+
+    <div class="question" data-q="A1" data-required="true">
+      <div class="question-label required"><span class="q-id">A1.</span> Chức danh của anh/chị:</div>
+      <div class="options" data-field="A1" data-type="radio">
+        <label class="option-item"><input type="radio" name="A1" value="Giám Đốc Khối (T-2)"><span class="option-dot"></span>Giám Đốc Khối (T-2)</label>
+        <label class="option-item"><input type="radio" name="A1" value="Giám Đốc Bộ Phận (T-3)"><span class="option-dot"></span>Giám Đốc Bộ Phận (T-3)</label>
+      </div>
+      <div class="error-msg">Vui lòng chọn chức danh</div>
+    </div>
+
+    <div class="question" data-q="A2" data-required="true">
+      <div class="question-label required"><span class="q-id">A2.</span> Khối / Bộ Phận anh/chị phụ trách:</div>
+      <div class="options" data-field="A2" data-type="radio">
+        <label class="option-item"><input type="radio" name="A2" value="Khối Vận hành"><span class="option-dot"></span>Khối Vận hành</label>
+        <label class="option-item"><input type="radio" name="A2" value="Khối Thương mại"><span class="option-dot"></span>Khối Thương mại</label>
+        <label class="option-item"><input type="radio" name="A2" value="Khối Marketing"><span class="option-dot"></span>Khối Marketing</label>
+        <label class="option-item"><input type="radio" name="A2" value="Khối Tài chính & Pháp chế"><span class="option-dot"></span>Khối Tài chính & Pháp chế</label>
+        <label class="option-item"><input type="radio" name="A2" value="Khối Nhượng quyền"><span class="option-dot"></span>Khối Nhượng quyền</label>
+        <label class="option-item"><input type="radio" name="A2" value="Đào tạo và Tuyển dụng Chuyên môn"><span class="option-dot"></span>Đào tạo và Tuyển dụng Chuyên môn</label>
+        <label class="option-item"><input type="radio" name="A2" value="BP Đào tạo Văn hóa / Quản lý"><span class="option-dot"></span>BP Đào tạo Văn hóa / Quản lý</label>
+        <label class="option-item"><input type="radio" name="A2" value="BP Thanh tra Chất lượng"><span class="option-dot"></span>BP Thanh tra Chất lượng</label>
+        <label class="option-item"><input type="radio" name="A2" value="BP Tìm kiếm và PTMB"><span class="option-dot"></span>BP Tìm kiếm và PTMB</label>
+        <label class="option-item"><input type="radio" name="A2" value="BP Công nghệ"><span class="option-dot"></span>BP Công nghệ</label>
+        <label class="option-item"><input type="radio" name="A2" value="BP Hành chính Nhân sự"><span class="option-dot"></span>BP Hành chính Nhân sự</label>
+        <label class="option-item"><input type="radio" name="A2" value="Khác"><span class="option-dot"></span>Khác</label>
+      </div>
+      <div class="error-msg">Vui lòng chọn Khối/Bộ Phận</div>
+    </div>
+
+  </div>
+
+  <!-- SECTION I — Đánh giá tổng thể -->
+  <div class="section" data-section="I">
+    <div class="section-card">
+      <div class="section-badge">PHẦN I</div>
+      <div class="section-title">Đánh giá tổng thể Khối/Bộ Phận</div>
+      <div class="section-desc">Góc nhìn hệ thống: cơ chế này có phù hợp với Khối/Bộ Phận của anh/chị không?</div>
+    </div>
+
+    <div class="question" data-q="I1" data-required="true">
+      <div class="question-label required"><span class="q-id">I.1.</span> Cơ chế thu nhập mới (3P: P1+P2 + P3 theo nhóm JD) có phù hợp với tính chất công việc của Khối/Bộ Phận?</div>
+      <div class="likert" data-field="I1"></div>
+      <div class="error-msg">Vui lòng chọn mức độ</div>
+    </div>
+
+    <div class="question" data-q="I1_note">
+      <div class="question-label"><span class="q-id">I.1b.</span> Giải thích ngắn cho điểm số trên (tùy chọn):</div>
+      <textarea class="text-input" rows="2" placeholder="VD: Phù hợp với tính chất khối kinh doanh; Chưa phù hợp vì..." data-field="I1_note"></textarea>
+    </div>
+
+    <div class="question" data-q="I2" data-required="true">
+      <div class="question-label required"><span class="q-id">I.2.</span> 3 điểm TÂM ĐẮC NHẤT về cơ chế mới áp dụng cho Khối/Bộ Phận:</div>
+      <textarea class="text-input" rows="4" placeholder="1. ...&#10;2. ...&#10;3. ..." data-field="I2"></textarea>
+      <div class="error-msg">Vui lòng điền ít nhất 1 ý</div>
+    </div>
+
+    <div class="question" data-q="I3" data-required="true">
+      <div class="question-label required"><span class="q-id">I.3.</span> 3 điểm LO LẮNG NHẤT:</div>
+      <textarea class="text-input" rows="4" placeholder="1. ...&#10;2. ...&#10;3. ..." data-field="I3"></textarea>
+      <div class="error-msg">Vui lòng điền ít nhất 1 ý</div>
+    </div>
+
+    <div class="question" data-q="I4" data-required="true">
+      <div class="question-label required"><span class="q-id">I.4.</span> Anh/chị có lo ngại BẤT CÔNG BẰNG nào giữa các thành viên trong Khối/Bộ Phận không?
+        <div class="question-sub">VD: người đang làm nhiều lại được ít, người ít đóng góp được hơn; giữa các nhóm JD với nhau...</div>
+      </div>
+      <div class="options" data-field="I4" data-type="radio">
+        <label class="option-item"><input type="radio" name="I4" value="Không — tôi thấy cơ chế công bằng trong Khối mình"><span class="option-dot"></span>Không — tôi thấy cơ chế công bằng trong Khối mình</label>
+        <label class="option-item"><input type="radio" name="I4" value="Có"><span class="option-dot"></span>Có — tôi có quan ngại cụ thể</label>
+      </div>
+      <textarea class="text-input text-input-sm" rows="2" placeholder="Nếu có, cụ thể là gì?" data-field="I4_detail" style="margin-top:10px"></textarea>
+      <div class="error-msg">Vui lòng chọn một lựa chọn</div>
+    </div>
+
+    <div class="question" data-q="I5" data-required="true">
+      <div class="question-label required"><span class="q-id">I.5.</span> Dữ liệu / hệ thống / công cụ để đo lường KPI và SLA cho Khối/Bộ Phận đã SẴN SÀNG chưa?</div>
+      <div class="options" data-field="I5" data-type="radio">
+        <label class="option-item"><input type="radio" name="I5" value="Đã sẵn sàng 100%"><span class="option-dot"></span>✅ Đã sẵn sàng 100%</label>
+        <label class="option-item"><input type="radio" name="I5" value="Còn thiếu"><span class="option-dot"></span>⚠️ Còn thiếu một số thứ</label>
+        <label class="option-item"><input type="radio" name="I5" value="Chưa có nguồn dữ liệu đáng tin cậy"><span class="option-dot"></span>🚨 Chưa có nguồn dữ liệu đáng tin cậy — áp dụng ngay sẽ có rủi ro tranh cãi</label>
+      </div>
+      <textarea class="text-input text-input-sm" rows="2" placeholder="Cụ thể thiếu gì / cần gì (nếu có)..." data-field="I5_detail" style="margin-top:10px"></textarea>
+      <div class="error-msg">Vui lòng chọn một lựa chọn</div>
+    </div>
+
+    <div class="question" data-q="I6" data-required="true">
+      <div class="question-label required"><span class="q-id">I.6.</span> Anh/chị CẦN GÌ để triển khai cơ chế mới thành công trong Khối/Bộ Phận của mình?
+        <div class="question-sub">Đào tạo? Tool? Quyền quyết định? Ngân sách? Nhân lực bổ sung? Truyền thông?</div>
+      </div>
+      <textarea class="text-input" rows="4" placeholder="Liệt kê cụ thể..." data-field="I6"></textarea>
+      <div class="error-msg">Vui lòng điền ít nhất 1 ý</div>
+    </div>
+
+    <div class="question" data-q="I7" data-required="true">
+      <div class="question-label required"><span class="q-id">I.7.</span> Cơ chế này có giúp anh/chị QUẢN TRỊ hiệu quả hơn không?
+        <div class="question-sub">Có đòn bẩy mới không? Hay lại mất công cụ cũ?</div>
+      </div>
+      <div class="options" data-field="I7" data-type="radio">
+        <label class="option-item"><input type="radio" name="I7" value="Có — tạo đòn bẩy mới"><span class="option-dot"></span>Có — tạo đòn bẩy mới</label>
+        <label class="option-item"><input type="radio" name="I7" value="Trung lập"><span class="option-dot"></span>Trung lập — không khác nhiều so với hiện tại</label>
+        <label class="option-item"><input type="radio" name="I7" value="Không — mất đi công cụ cũ"><span class="option-dot"></span>Không — mất đi công cụ cũ</label>
+      </div>
+      <textarea class="text-input text-input-sm" rows="2" placeholder="Cụ thể (tùy chọn)..." data-field="I7_detail" style="margin-top:10px"></textarea>
+      <div class="error-msg">Vui lòng chọn một lựa chọn</div>
+    </div>
+  </div>
+
+  <!-- SECTION II — Review từng thành viên cần điều chỉnh -->
+  <div class="section" data-section="II">
+    <div class="section-card">
+      <div class="section-badge">PHẦN II</div>
+      <div class="section-title">Thành viên cần đề xuất điều chỉnh</div>
+      <div class="section-desc">Chỉ liệt kê những thành viên mà anh/chị thấy cần điều chỉnh lại đề xuất thu nhập. Những người đã phù hợp → không cần liệt kê.</div>
+    </div>
+
+    <div class="guide-box">
+      <h4>Phân loại mức độ điều chỉnh:</h4>
+      <ul>
+        <li><strong>⚠️ Cần chỉnh nhỏ</strong> — Đề xuất cơ bản OK nhưng có 1-2 điểm cần chỉnh</li>
+        <li><strong>🚨 Cần chỉnh lớn</strong> — Có vấn đề nghiêm trọng, chưa thể triển khai như hiện tại</li>
+        <li><strong>❓ Cần trao đổi</strong> — Tình huống phức tạp, muốn trao đổi trực tiếp với HR trước khi kết luận</li>
+      </ul>
+      <p style="margin-top:10px;font-size:13px;color:var(--gray-600);"><em>Nếu không có thành viên nào cần điều chỉnh → có thể bỏ qua phần này bằng nút "Tiếp tục".</em></p>
+    </div>
+
+    <div class="question" data-q="members">
+      <div class="question-label"><span class="q-id">II.</span> Danh sách thành viên cần điều chỉnh:</div>
+      <div class="member-wrap" id="members-wrap"></div>
+      <button type="button" class="btn-add-member" onclick="addMember()">+ Thêm thành viên</button>
+      <div class="error-msg">Vui lòng điền đầy đủ thông tin cho các thành viên đã thêm</div>
+    </div>
+  </div>
+
+  <!-- SECTION III — Ưu tiên hành động -->
+  <div class="section" data-section="III">
+    <div class="section-card">
+      <div class="section-badge">PHẦN III</div>
+      <div class="section-title">Ưu tiên hành động</div>
+      <div class="section-desc">Nếu chỉ được chọn vài điều quan trọng nhất, đó là gì?</div>
+    </div>
+
+    <div class="question" data-q="III1" data-required="true">
+      <div class="question-label required"><span class="q-id">III.1.</span> TOP 3 điều chỉnh ưu tiên nhất cho cả Khối/Bộ Phận (áp dụng cho cả hệ thống, không phải từng cá nhân):</div>
+      <textarea class="text-input" rows="4" placeholder="1. ...&#10;2. ...&#10;3. ..." data-field="III1"></textarea>
+      <div class="error-msg">Vui lòng điền ít nhất 1 ý</div>
+    </div>
+
+    <div class="question" data-q="III2">
+      <div class="question-label"><span class="q-id">III.2.</span> Có thành viên nào anh/chị ĐẶC BIỆT LO NGẠI sẽ có phản ứng tiêu cực (nghỉ việc / mất động lực) nếu không điều chỉnh đề xuất?
+        <div class="question-sub">Thông tin này giúp HR/CEO chủ động có phương án giữ chân. Hoàn toàn bảo mật.</div>
+      </div>
+      <textarea class="text-input" rows="4" placeholder="Họ tên — Lý do lo ngại — Mức độ rủi ro (Cao/Trung bình)&#10;VD: Nguyễn Văn A — KPI quá cao so với năm ngoái — Cao" data-field="III2"></textarea>
+    </div>
+
+    <div class="question" data-q="III3">
+      <div class="question-label"><span class="q-id">III.3.</span> Điều gì anh/chị muốn nói thẳng với CEO/HR về cơ chế này mà chưa có chỗ để nói ở trên?</div>
+      <textarea class="text-input" rows="4" placeholder="Chia sẻ tự do — không giới hạn..." data-field="III3"></textarea>
+    </div>
+  </div>
+
+  <!-- THANK YOU -->
+  <div class="section" data-section="done">
+    <div class="section-card">
+      <div class="thank-you">
+        <div class="icon">&#10003;</div>
+        <h2>Cảm ơn anh/chị!</h2>
+        <p>Phản hồi của anh/chị đã được ghi nhận. HR sẽ thu thập đầy đủ phản hồi từ cả 2 luồng (nhân sự + GĐ Khối/Bộ Phận), phân tích pattern toàn hệ thống — <strong>không chỉnh rời rạc theo từng case</strong> — rồi trình CEO quyết định điều chỉnh tổng thể.</p>
+        <p style="margin-top:16px; color:var(--navy); font-weight:600;">30Shine — Điểm Tựa Cho Việc Lớn</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Navigation -->
+<div class="nav-bar" id="nav-bar">
+  <button class="btn btn-back" id="btn-back" onclick="navigate(-1)">Quay lại</button>
+  <button class="btn btn-next" id="btn-next" onclick="navigate(1)">Tiếp tục</button>
+</div>
+
+<!-- Loading -->
+<div class="loading-overlay" id="loading">
+  <div class="spinner"></div>
+  <div style="font-weight:600;color:var(--navy)">Đang gửi...</div>
+</div>
+
+<script>
+// ============================================================
+// CONFIG — Thay URL Google Apps Script vào đây (hoặc dùng chung với form NS)
+// ============================================================
+const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxNUoTys27vFGowoPksNIlFjmRgswpP9L07K27AEsHqV1oUJBFOELw3bFzRKaX50GAdzg/exec';
+
+const SECTIONS = ['intro','A','I','II','III','done'];
+const SECTION_LABELS = {
+  intro: 'Giới thiệu',
+  A: 'A — Thông tin',
+  I: 'I — Tổng thể Khối',
+  II: 'II — Review thành viên',
+  III: 'III — Ưu tiên',
+  done: 'Hoàn thành'
+};
+
+let currentIdx = 0;
+const formData = {};
+const members = [];
+let memberIdCounter = 0;
+
+const ADJUST_OPTIONS = [
+  { key: 'p1p2', label: 'Mức P1+P2 (phần cố định)' },
+  { key: 'kpi_set', label: 'Bộ chỉ số KPI (thiếu/thừa/trọng số)' },
+  { key: 'kpi_threshold', label: 'Ngưỡng / Target KPI' },
+  { key: 'sla', label: 'SLA / Trách nhiệm' },
+  { key: 'ratio', label: 'Tỷ lệ P1+P2 vs P3' },
+  { key: 'retention', label: 'Rủi ro giữ chân nhân sự' },
+  { key: 'other', label: 'Khác' }
+];
+
+// ============================================================
+// INIT
+// ============================================================
+document.addEventListener('DOMContentLoaded', () => {
+  buildLikerts();
+  buildProgressSteps();
+  setupRadioClicks();
+  setupTextListeners();
+  updateUI();
+});
+
+function buildLikerts() {
+  const labels = ['Rất không\nphù hợp', '', 'Trung lập', '', 'Rất\nphù hợp'];
+  document.querySelectorAll('.likert').forEach(el => {
+    const field = el.dataset.field;
+    let html = '';
+    for (let i = 1; i <= 5; i++) {
+      html += `<div class="likert-item" data-val="${i}" onclick="selectLikert(this,'${field}',${i})">
+        <div class="likert-circle">${i}</div>
+        <div class="likert-label">${labels[i-1]}</div>
+      </div>`;
+    }
+    el.innerHTML = html;
+  });
+}
+
+function buildProgressSteps() {
+  const wrap = document.getElementById('progress-steps');
+  const steps = SECTIONS.filter(s => s !== 'intro' && s !== 'done');
+  wrap.innerHTML = steps.map(s => `<div class="progress-step" data-step="${s}"></div>`).join('');
+}
+
+// ============================================================
+// INTERACTIONS — Generic
+// ============================================================
+function selectLikert(el, field, val) {
+  el.parentElement.querySelectorAll('.likert-item').forEach(i => i.classList.remove('selected'));
+  el.classList.add('selected');
+  formData[field] = val;
+  clearError(field);
+}
+
+function setupRadioClicks() {
+  document.querySelectorAll('.options[data-type="radio"]').forEach(group => {
+    group.querySelectorAll('.option-item').forEach(item => {
+      item.addEventListener('click', () => {
+        const input = item.querySelector('input');
+        const field = input.name;
+        group.querySelectorAll('.option-item').forEach(i => i.classList.remove('selected'));
+        item.classList.add('selected');
+        input.checked = true;
+        formData[field] = input.value;
+        clearError(field);
+      });
+    });
+  });
+}
+
+function setupTextListeners() {
+  document.querySelectorAll('.text-input[data-field], textarea[data-field]').forEach(el => {
+    const field = el.dataset.field;
+    el.addEventListener('input', () => {
+      formData[field] = el.value;
+      if (el.value.trim()) clearError(field);
+    });
+  });
+}
+
+function clearError(field) {
+  const q = document.querySelector(`[data-q="${field}"]`);
+  if (q) q.classList.remove('error');
+}
+
+// ============================================================
+// MEMBERS — Dynamic cards
+// ============================================================
+function addMember() {
+  const id = ++memberIdCounter;
+  const member = {
+    id, name: '', position: '', level: '', status: '',
+    adjustments: [], details: '', notes: ''
+  };
+  members.push(member);
+  renderMember(member);
+  clearError('members');
+}
+
+function removeMember(id) {
+  const idx = members.findIndex(m => m.id === id);
+  if (idx >= 0) {
+    members.splice(idx, 1);
+    const el = document.getElementById(`member-${id}`);
+    if (el) el.remove();
+    renumberMembers();
+  }
+}
+
+function renumberMembers() {
+  const wrap = document.getElementById('members-wrap');
+  wrap.querySelectorAll('.member-number').forEach((el, i) => {
+    el.textContent = `Thành viên #${i + 1}`;
+  });
+}
+
+function renderMember(m) {
+  const wrap = document.getElementById('members-wrap');
+  const card = document.createElement('div');
+  card.className = 'member-card';
+  card.id = `member-${m.id}`;
+
+  const idx = members.length;
+  card.innerHTML = `
+    <div class="member-header">
+      <div class="member-number">Thành viên #${idx}</div>
+      <button type="button" class="member-remove" onclick="removeMember(${m.id})">× Xóa</button>
+    </div>
+
+    <div class="member-row">
+      <div>
+        <label class="member-field-label">Họ tên *</label>
+        <input type="text" class="text-input text-input-sm" placeholder="VD: Nguyễn Văn A" data-mfield="name" data-mid="${m.id}">
+      </div>
+      <div>
+        <label class="member-field-label">Vị trí *</label>
+        <input type="text" class="text-input text-input-sm" placeholder="VD: Trưởng phòng Marketing" data-mfield="position" data-mid="${m.id}">
+      </div>
+    </div>
+
+    <div class="member-row-full">
+      <label class="member-field-label">Cấp bậc *</label>
+      <div class="options" data-mlevel="${m.id}" style="flex-direction:row;gap:8px;flex-wrap:wrap;">
+        <label class="option-item" style="flex:1;min-width:100px;"><input type="radio" name="level-${m.id}" value="T-3"><span class="option-dot"></span>T-3</label>
+        <label class="option-item" style="flex:1;min-width:100px;"><input type="radio" name="level-${m.id}" value="T-4"><span class="option-dot"></span>T-4</label>
+        <label class="option-item" style="flex:1;min-width:100px;"><input type="radio" name="level-${m.id}" value="T-5"><span class="option-dot"></span>T-5</label>
+      </div>
+    </div>
+
+    <div class="member-row-full">
+      <label class="member-field-label">Mức độ cần điều chỉnh *</label>
+      <div class="status-group" data-mstatus="${m.id}" style="grid-template-columns: 1fr 1fr 1fr;">
+        <div class="status-option" data-status="minor" onclick="selectStatus(${m.id},'minor')">⚠️ Chỉnh nhỏ</div>
+        <div class="status-option" data-status="major" onclick="selectStatus(${m.id},'major')">🚨 Chỉnh lớn</div>
+        <div class="status-option" data-status="discuss" onclick="selectStatus(${m.id},'discuss')">❓ Cần trao đổi</div>
+      </div>
+    </div>
+
+    <div class="detail-panel show" id="detail-${m.id}">
+      <div class="detail-panel-title">Chi tiết điều chỉnh (chỉ điền mục cần thiết)</div>
+
+      <div class="adjust-grid" id="adjust-${m.id}">
+        ${ADJUST_OPTIONS.map(o => `
+          <div class="adjust-item" onclick="toggleAdjust(${m.id},'${o.key}',this)">
+            <span class="adjust-check"></span>
+            <span>${o.label}</span>
+          </div>
+        `).join('')}
+      </div>
+
+      <label class="member-field-label">Chi tiết đề xuất điều chỉnh:</label>
+      <textarea class="text-input text-input-sm" rows="3" placeholder="VD: P1+P2 nên tăng từ X → Y. KPI thiếu chỉ số Z. Ngưỡng hiện tại 90% quá cao, đề xuất 80%..." data-mfield="details" data-mid="${m.id}"></textarea>
+
+      <label class="member-field-label" style="margin-top:12px">Ghi chú riêng cho HR/CEO (tùy chọn):</label>
+      <textarea class="text-input text-input-sm" rows="2" placeholder="Những điều không tiện viết ở trên..." data-mfield="notes" data-mid="${m.id}"></textarea>
+    </div>
+  `;
+
+  wrap.appendChild(card);
+
+  // Wire up field listeners for this new card
+  card.querySelectorAll('[data-mfield]').forEach(input => {
+    input.addEventListener('input', e => {
+      const mid = parseInt(e.target.dataset.mid);
+      const field = e.target.dataset.mfield;
+      const m = members.find(x => x.id === mid);
+      if (m) m[field] = e.target.value;
+    });
+  });
+
+  // Level radio
+  card.querySelectorAll(`[name="level-${m.id}"]`).forEach(radio => {
+    radio.addEventListener('change', () => {
+      const container = card.querySelector(`[data-mlevel="${m.id}"]`);
+      container.querySelectorAll('.option-item').forEach(i => i.classList.remove('selected'));
+      radio.parentElement.classList.add('selected');
+      m.level = radio.value;
+    });
+    radio.parentElement.addEventListener('click', () => {
+      radio.checked = true;
+      radio.dispatchEvent(new Event('change'));
+    });
+  });
+}
+
+function selectStatus(mid, status) {
+  const m = members.find(x => x.id === mid);
+  if (!m) return;
+  m.status = status;
+
+  const card = document.getElementById(`member-${mid}`);
+  card.querySelectorAll('.status-option').forEach(o => {
+    o.classList.remove('selected-minor', 'selected-major', 'selected-discuss');
+  });
+  const btn = card.querySelector(`[data-status="${status}"]`);
+  btn.classList.add(`selected-${status}`);
+
+  card.classList.remove('has-status-minor', 'has-status-major', 'has-status-discuss');
+  card.classList.add(`has-status-${status}`);
+}
+
+function toggleAdjust(mid, key, el) {
+  const m = members.find(x => x.id === mid);
+  if (!m) return;
+  const i = m.adjustments.indexOf(key);
+  if (i >= 0) {
+    m.adjustments.splice(i, 1);
+    el.classList.remove('selected');
+  } else {
+    m.adjustments.push(key);
+    el.classList.add('selected');
+  }
+}
+
+// ============================================================
+// NAVIGATION
+// ============================================================
+function navigate(dir) {
+  if (dir === 1) {
+    const section = SECTIONS[currentIdx];
+    if (section !== 'intro' && section !== 'done') {
+      if (!validateSection(section)) return;
+    }
+    if (SECTIONS[currentIdx + 1] === 'done') {
+      submitForm();
+      return;
+    }
+  }
+  currentIdx = Math.max(0, Math.min(SECTIONS.length - 1, currentIdx + dir));
+  updateUI();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function validateSection(section) {
+  const sectionEl = document.querySelector(`[data-section="${section}"]`);
+
+  if (section === 'II') {
+    return validateMembers(sectionEl);
+  }
+
+  const questions = sectionEl.querySelectorAll('.question[data-required="true"]');
+  let valid = true;
+
+  questions.forEach(q => {
+    if (q.classList.contains('hidden')) return;
+    const qId = q.dataset.q;
+    const val = formData[qId];
+    if (!val || (typeof val === 'string' && !val.trim())) {
+      q.classList.add('error');
+      valid = false;
+    } else {
+      q.classList.remove('error');
+    }
+  });
+
+  if (!valid) {
+    const firstErr = sectionEl.querySelector('.question.error');
+    if (firstErr) firstErr.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  return valid;
+}
+
+function validateMembers(sectionEl) {
+  const q = sectionEl.querySelector('[data-q="members"]');
+  // Phần II không bắt buộc — nếu GĐ không có ai cần chỉnh, cho phép skip
+  if (members.length === 0) {
+    q.classList.remove('error');
+    return true;
+  }
+  let valid = true;
+  members.forEach(m => {
+    const card = document.getElementById(`member-${m.id}`);
+    const ok = m.name.trim() && m.position.trim() && m.level && m.status;
+    if (!ok) {
+      card.classList.add('error');
+      valid = false;
+    } else {
+      card.classList.remove('error');
+    }
+  });
+  if (!valid) {
+    q.classList.add('error');
+    const firstErr = sectionEl.querySelector('.member-card.error');
+    if (firstErr) firstErr.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  } else {
+    q.classList.remove('error');
+  }
+  return valid;
+}
+
+function updateUI() {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  const curr = document.querySelector(`[data-section="${SECTIONS[currentIdx]}"]`);
+  if (curr) curr.classList.add('active');
+
+  const btnBack = document.getElementById('btn-back');
+  const btnNext = document.getElementById('btn-next');
+  const navBar = document.getElementById('nav-bar');
+  const isIntro = currentIdx === 0;
+  const isLast = SECTIONS[currentIdx + 1] === 'done';
+  const isDone = SECTIONS[currentIdx] === 'done';
+
+  btnBack.style.display = isIntro || isDone ? 'none' : 'block';
+  navBar.style.display = isDone ? 'none' : 'flex';
+
+  if (isIntro) {
+    btnNext.textContent = 'Bắt đầu';
+    btnNext.className = 'btn btn-next';
+  } else if (isLast) {
+    btnNext.textContent = 'Gửi phản hồi';
+    btnNext.className = 'btn btn-submit';
+  } else {
+    btnNext.textContent = 'Tiếp tục';
+    btnNext.className = 'btn btn-next';
+  }
+
+  const total = SECTIONS.length - 2;
+  const current = Math.max(0, currentIdx - 1);
+  const pct = isDone ? 100 : Math.round((current / total) * 100);
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('progress-pct').textContent = pct + '%';
+  document.getElementById('progress-text').textContent = SECTION_LABELS[SECTIONS[currentIdx]] || '';
+
+  document.querySelectorAll('.progress-step').forEach(step => {
+    const stepIdx = SECTIONS.indexOf(step.dataset.step);
+    step.classList.remove('done', 'active');
+    if (stepIdx < currentIdx) step.classList.add('done');
+    else if (stepIdx === currentIdx) step.classList.add('active');
+  });
+
+  document.querySelector('.progress-wrap').style.display = isDone ? 'none' : 'block';
+}
+
+// ============================================================
+// SUBMIT
+// ============================================================
+async function submitForm() {
+  if (!validateSection(SECTIONS[currentIdx])) return;
+
+  const payload = {
+    ...formData,
+    form_type: 'director_review',
+    timestamp: new Date().toISOString(),
+    members: members.map(m => ({
+      name: m.name,
+      position: m.position,
+      level: m.level,
+      status: m.status,
+      adjustments: m.adjustments.join('; '),
+      details: m.details,
+      notes: m.notes
+    }))
+  };
+
+  const loading = document.getElementById('loading');
+  loading.classList.add('show');
+
+  try {
+    if (GOOGLE_SCRIPT_URL) {
+      await fetch(GOOGLE_SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+    } else {
+      console.log('Director review data (demo mode):', JSON.stringify(payload, null, 2));
+      await new Promise(r => setTimeout(r, 1000));
+    }
+    currentIdx = SECTIONS.indexOf('done');
+    updateUI();
+  } catch (err) {
+    alert('Có lỗi khi gửi dữ liệu. Vui lòng thử lại.');
+    console.error(err);
+  } finally {
+    loading.classList.remove('show');
+  }
+}
+</script>
+
+</body>
+</html>
